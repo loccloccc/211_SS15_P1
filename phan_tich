@@ -1,0 +1,15 @@
+**Phần 1 - Phân tích logic (ngắn gọn)**
+
+Tài khoản `user` vẫn truy cập được `/admin/orders` vì cấu
+hình hiện tại chỉ yêu cầu người dùng **đăng nhập thành công** thông qua:
+
+////
+.anyRequest().authenticated()
+////
+
+Điều này có nghĩa là mọi URL ngoài `/` chỉ cần được xác thực là có thể truy cập.
+Cấu hình chưa có quy tắc nào kiểm tra quyền `ADMIN` cho đường dẫn `/admin/**`.
+Vì vậy, sau khi đăng nhập, cả `user` và `admin` đều có thể truy cập `/admin/orders`.
+
+Nguyên nhân gốc rễ là ứng dụng mới thực hiện xác thực Authentication mà chưa thực hiện
+phân quyền (Authorization) cho các URL quản trị.
